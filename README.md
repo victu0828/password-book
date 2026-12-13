@@ -1,36 +1,35 @@
-# 密碼記錄器（本機版）
+# Password Book (local)
 
-在自己電腦上執行的密碼記錄小工具。資料只存在本機，不連網。
+A small password manager that runs on your own computer. Data stays on the local machine; it never connects to the internet. The interface is in Traditional Chinese.
 
-## 功能
+## Features
 
-- 記錄描述、帳號、密碼、登入位置、備註，可新增、編輯、刪除、搜尋
-- 帳號與密碼照輸入原樣保存，區分大小寫，不會修剪空白或改掉 0 開頭
-- 點欄位標題排序，同字母時大寫在前
-- 匯出排版好的 Excel（.xlsx）或 CSV：一筆一列、欄寬自動調整、長內容自動換行
-- 複製密碼 30 秒後自動清除剪貼簿，閒置 5 分鐘自動上鎖，可變更主密碼
+- Store a description, account, password, login location and note for each entry; add, edit, delete and search entries
+- Accounts and passwords are stored exactly as typed: case-sensitive, with no trimming of spaces and no loss of leading zeros
+- Click a column header to sort; for the same letter, uppercase comes first
+- Export to a formatted Excel (.xlsx) or CSV file: one entry per row, column widths fitted automatically, long text wrapped
+- A copied password is cleared from the clipboard after 30 seconds, the book locks itself after 5 minutes of inactivity, and the master password can be changed
 
-## 使用方式
+## Usage
 
-需要 Python 3.8 以上。
+Requires Python 3.8 or later.
 
-**Windows**：把 `密碼記錄器.bat` 和 `password_book.py` 放在同一個資料夾，雙擊 `密碼記錄器.bat`。
-第一次執行會自動安裝 `cryptography` 套件（只有這一次需要網路）。
+**Windows**: put `密碼記錄器.bat` and `password_book.py` in the same folder and double-click `密碼記錄器.bat`. The first run installs the `cryptography` package automatically (the only time an internet connection is needed).
 
-**其他系統**：
+**Other systems**:
 
 ```
 pip install cryptography
 python password_book.py
 ```
 
-## 資料與安全
+## Data and security
 
-- 資料用主密碼加密（scrypt + AES-256-GCM），存成程式旁邊的 `密碼資料.vault`，每次存檔保留上一版為 `密碼資料.vault.bak`
-- 主密碼不會被儲存，忘記就無法救回資料
-- 匯出的 Excel 與 CSV 是沒有加密的明碼，請存放在安全的地方
-- `.gitignore` 已排除資料檔與匯出的表格，請不要把它們提交到 repo
+- Data is encrypted with the master password (scrypt + AES-256-GCM) and saved as `密碼資料.vault` next to the program. Each save keeps the previous version as `密碼資料.vault.bak`
+- The master password is never stored; if you forget it, the data cannot be recovered
+- Exported Excel and CSV files are unencrypted plain text; keep them somewhere safe
+- `.gitignore` already excludes the data file and exported tables; do not commit them to the repository
 
 ---
 
-本工具在 AI 輔助下開發（Developed with AI assistance）。
+Developed with AI assistance.
