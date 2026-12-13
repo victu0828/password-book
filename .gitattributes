@@ -1,0 +1,2 @@
+# 批次檔必須維持 CRLF 換行，否則在 Windows 上會執行失敗
+*.bat -text
