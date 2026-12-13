@@ -1,5 +1,7 @@
 # Password Book (local)
 
+**English** | [繁體中文](README.zh-TW.md)
+
 A small password manager that runs on your own computer. Data stays on the local machine; it never connects to the internet. The interface is in Traditional Chinese.
 
 ## Features
