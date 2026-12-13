@@ -30,3 +30,7 @@ python password_book.py
 - 主密碼不會被儲存，忘記就無法救回資料
 - 匯出的 Excel 與 CSV 是沒有加密的明碼，請存放在安全的地方
 - `.gitignore` 已排除資料檔與匯出的表格，請不要把它們提交到 repo
+
+---
+
+本工具在 AI 輔助下開發（Developed with AI assistance）。
